@@ -6,8 +6,14 @@
 - [ ] Profile URL added
 - [ ] Headline updated: `B.Tech CSE (3rd Year) @ IIST Indore | Python, Java, C++, Web Dev | Building AI-Based Phishing Detection`
 - [ ] About section updated (clear, project-focused, internship-ready)
-- [ ] Skills added: Python, Java, C++, C, HTML, CSS, JavaScript, Cybersecurity Basics, Generative AI
-- [ ] Certification added: Microsoft — Generative AI and Agents in Azure & Microsoft Copilot
+- [ ] Skills added: Python, SQL, Java, C++, C, HTML, CSS, JavaScript, Node.js, Express, SQLite, Data Science Basics, Cybersecurity Basics, Generative AI & Prompt Engineering
+- [ ] Certifications & Hackathon added:
+  - IBM Skills Network — SQL and Relational Databases 101 (DB0101EN)
+  - Cisco & Python Institute — Python Essentials 1 & Python Essentials 2
+  - Cisco Networking Academy — Introduction to Cybersecurity, Introduction to Data Science, Introduction to Modern AI
+  - AI Prompts Fundamentals (ID: N2bBAI-prompts-g03Q1x)
+  - Microsoft — Generative AI and Agents in Azure & Microsoft Copilot
+  - IIST Indore — 24hr Internal HACKATHON-2026 (17–18 Jul 2026)
 - [ ] Featured section: Portfolio + Resume PDF + Project GitHub link
 
 ## Draft About Section
