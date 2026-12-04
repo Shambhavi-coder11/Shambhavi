@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Phishing — PhishGuard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" class="brand-logo" />
+          <span>
+            PhishGuard
+            <span class="brand-tagline">Detect Suspicious Links. Browse with Confidence.</span>
+          </span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary navigation">
+          <ul id="nav-links" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="scan.html">Scan URL</a></li>
+            <li><a href="history.html">Scan History</a></li>
+            <li><a href="report.html">Report Phishing</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="page-header">
+          <h1>Report a Suspicious URL</h1>
+          <p>
+            Submit suspicious links for review. Reported URLs are stored safely in SQLite as
+            <strong>Pending Review</strong> and are never automatically visited or treated as
+            confirmed phishing without verification.
+          </p>
+        </div>
+
+        <section class="card" aria-labelledby="report-form-title">
+          <h2 id="report-form-title" class="section-title">Submit Phishing Report</h2>
+          <p class="section-subtitle">
+            Duplicate reports for the same normalized URL are prevented automatically.
+          </p>
+
+          <form id="report-form" style="margin-top: 1.25rem;" novalidate>
+            <div class="form-group">
+              <label for="report-url" class="form-label">Suspicious URL *</label>
+              <input
+                id="report-url"
+                name="url"
+                type="url"
+                class="input mono"
+                placeholder="https://example-login-check.tk/verify"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <p class="form-hint">Must be a valid http:// or https:// URL (max 2,048 chars).</p>
+            </div>
+
+            <div class="form-group">
+              <label for="report-reason" class="form-label">Reason for Reporting *</label>
+              <select id="report-reason" name="reason" class="select" required>
+                <option value="">-- Select a reason --</option>
+                <option value="Fake login page">Fake login page</option>
+                <option value="Suspicious email or SMS link">Suspicious email or SMS link</option>
+                <option value="Impersonation of a trusted brand">
+                  Impersonation of a trusted brand
+                </option>
+                <option value="Suspicious payment request">Suspicious payment request</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="report-description" class="form-label">
+                Optional Description (context, where you saw the link)
+              </label>
+              <textarea
+                id="report-description"
+                name="description"
+                class="textarea"
+                maxlength="1000"
+                placeholder="Example: Received in an SMS claiming my bank KYC expired today (max 1,000 characters)."
+              ></textarea>
+            </div>
+
+            <button id="report-submit-btn" type="submit" class="btn btn-primary">
+              Submit Report
+            </button>
+          </form>
+
+          <div id="report-loading" class="loading-box hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Saving report safely to SQLite...</span>
+          </div>
+
+          <div id="report-alert" class="alert hidden" role="alert"></div>
+        </section>
+
+        <!-- Local Development Report Management View -->
+        <section class="section card" aria-labelledby="manage-reports-title">
+          <div class="section-header">
+            <div>
+              <h2 id="manage-reports-title" class="section-title">
+                Report Management Queue (Local Development)
+              </h2>
+              <p class="section-subtitle">
+                Review submitted URLs and update status manually. A submitted report does not
+                confirm a URL is malicious until verified.
+              </p>
+            </div>
+            <button id="reports-refresh-btn" type="button" class="btn btn-secondary btn-sm">
+              Refresh List
+            </button>
+          </div>
+
+          <div id="reports-list-loading" class="loading-box" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading submitted reports...</span>
+          </div>
+
+          <div id="reports-list-alert" class="alert hidden" role="alert"></div>
+
+          <div id="reports-empty" class="empty-state hidden">
+            <h3>No Phishing Reports Submitted Yet</h3>
+            <p>Submitted reports will appear here with a status of Pending Review.</p>
+          </div>
+
+          <div id="reports-table-wrap" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reported URL</th>
+                  <th>Reason &amp; Notes</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th>Update Status</th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>PhishGuard</h4>
+            <p>Detect Suspicious Links. Browse with Confidence.</p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="scan.html">Scan URL</a></li>
+              <li><a href="history.html">Scan History</a></li>
+              <li><a href="report.html">Report Phishing</a></li>
+              <li><a href="learn.html">Learn</a></li>
+              <li><a href="about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Responsible Use</h4>
+            <p>
+              PhishGuard never visits reported URLs automatically. Submitted reports require review
+              before any confirmation.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PhishGuard v1 &bull; Rule-Based Heuristic Detector (Non-ML)</span>
+          <span>Local SQLite Storage &bull; Never visits user-submitted URLs</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/report.js"></script>
+  </body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scan Results — PhishGuard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" class="brand-logo" />
+          <span>
+            PhishGuard
+            <span class="brand-tagline">Detect Suspicious Links. Browse with Confidence.</span>
+          </span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary navigation">
+          <ul id="nav-links" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="scan.html">Scan URL</a></li>
+            <li><a href="history.html">Scan History</a></li>
+            <li><a href="report.html">Report Phishing</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="page-header">
+          <h1>Scan Results</h1>
+          <p>
+            Detailed rule-based URL inspection report. User-submitted URLs are displayed as inert
+            text so they cannot be clicked accidentally.
+          </p>
+        </div>
+
+        <div id="results-loading" class="loading-box" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading scan assessment...</span>
+        </div>
+
+        <div id="results-error" class="alert hidden" role="alert"></div>
+
+        <div id="results-empty" class="empty-state hidden">
+          <h3>No Scan Selected</h3>
+          <p style="margin-bottom: 1rem;">
+            Run a new URL scan or pick a past record from Scan History to view full results.
+          </p>
+          <div class="action-row" style="justify-content: center;">
+            <a href="scan.html" class="btn btn-primary">Scan a URL</a>
+            <a href="history.html" class="btn btn-secondary">Open Scan History</a>
+          </div>
+        </div>
+
+        <div id="results-container" class="hidden">
+          <!-- Summary Card -->
+          <section class="card" aria-labelledby="result-summary-title">
+            <div class="section-header" style="margin-bottom: 1rem;">
+              <div>
+                <h2 id="result-summary-title" class="section-title">Assessment Summary</h2>
+                <p id="res-timestamp" class="section-subtitle"></p>
+              </div>
+              <span id="res-classification-badge" class="badge"></span>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Scanned URL (inert text — never automatically opened)</span>
+              <div id="res-url" class="url-box"></div>
+            </div>
+
+            <div class="score-panel" style="margin-top: 1.25rem;">
+              <div id="res-score-circle" class="score-circle">
+                <span id="res-score-num" class="score-num">0</span>
+                <span class="score-max">/ 100</span>
+              </div>
+
+              <div style="flex: 1 1 280px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                  <strong>Heuristic Risk Score (Rule-Based, Non-ML):</strong>
+                  <span id="res-risk-level-badge" class="badge badge-neutral"></span>
+                </div>
+
+                <div class="progress-track" aria-hidden="true">
+                  <div id="res-progress-fill" class="progress-fill" style="width: 0%;"></div>
+                </div>
+
+                <p style="color: var(--text-secondary); font-size: 0.92rem;">
+                  <strong>Detection Method:</strong>
+                  <span id="res-detection-method"></span>
+                </p>
+                <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 0.35rem;">
+                  This score comes from deterministic heuristic rules (not an AI or machine learning
+                  model). Signals like HTTPS, URL shorteners, or unfamiliar domains require context
+                  and are never treated as sole proof.
+                </p>
+              </div>
+            </div>
+
+            <div class="alert alert-warning" style="margin-top: 1.35rem;">
+              <strong>Disclaimer:</strong> This result is an automated risk assessment, not a
+              guarantee of safety.
+            </div>
+
+            <div class="action-row" style="margin-top: 1.25rem;">
+              <a href="scan.html" class="btn btn-primary">Scan Another URL</a>
+              <a href="history.html" class="btn btn-secondary">View Scan History</a>
+              <a id="res-report-link" href="report.html" class="btn btn-secondary">
+                Report This URL
+              </a>
+            </div>
+          </section>
+
+          <!-- Reasons & Recommendations -->
+          <section class="section grid-2">
+            <article class="card">
+              <h2 class="section-title">Reasons Supporting Classification</h2>
+              <p class="section-subtitle">Key observations generated during URL analysis</p>
+              <ul id="res-reasons-list" class="clean-list" style="margin-top: 1rem;"></ul>
+            </article>
+
+            <article class="card">
+              <h2 class="section-title">Recommended Safety Actions</h2>
+              <p class="section-subtitle">Practical precautions before interacting with this link</p>
+              <ul id="res-recommendations-list" class="clean-list" style="margin-top: 1rem;"></ul>
+            </article>
+          </section>
+
+          <!-- Rule Breakdown Table -->
+          <section class="section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Rule-by-Rule Heuristic Breakdown</h2>
+                <p class="section-subtitle">
+                  Exact rules evaluated and their contribution to the heuristic score
+                </p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rule / Indicator</th>
+                    <th>Status</th>
+                    <th>Score Impact</th>
+                    <th>Explanation</th>
+                  </tr>
+                </thead>
+                <tbody id="res-rules-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>PhishGuard</h4>
+            <p>Detect Suspicious Links. Browse with Confidence.</p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="scan.html">Scan URL</a></li>
+              <li><a href="history.html">Scan History</a></li>
+              <li><a href="report.html">Report Phishing</a></li>
+              <li><a href="learn.html">Learn</a></li>
+              <li><a href="about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Responsible Use</h4>
+            <p>This result is an automated risk assessment, not a guarantee of safety.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PhishGuard v1 &bull; Rule-Based Heuristic Detector (Non-ML)</span>
+          <span>Local SQLite Storage &bull; Never visits user-submitted URLs</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/results.js"></script>
+  </body>
+</html>

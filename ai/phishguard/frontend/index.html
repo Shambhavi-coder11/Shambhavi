@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishGuard — Detect Suspicious Links. Browse with Confidence.</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" class="brand-logo" />
+          <span>
+            PhishGuard
+            <span class="brand-tagline">Detect Suspicious Links. Browse with Confidence.</span>
+          </span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary navigation">
+          <ul id="nav-links" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="scan.html">Scan URL</a></li>
+            <li><a href="history.html">Scan History</a></li>
+            <li><a href="report.html">Report Phishing</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+          <span class="hero-badge">Rule-Based URL Risk Inspector &bull; Non-ML v1</span>
+          <h1 id="hero-title">
+            Inspect Suspicious Links Before You Click —
+            <span class="hero-highlight">Browse with Confidence.</span>
+          </h1>
+          <p class="hero-lead">
+            PhishGuard helps you check unfamiliar web links for common phishing indicators such as
+            lookalike domains, IP-address hosts, hidden redirects, and deceptive URL structures —
+            without ever opening or visiting the target page.
+          </p>
+
+          <form id="home-scan-form" class="scan-form" novalidate>
+            <div class="scan-input-wrap">
+              <label for="home-url-input" class="sr-only">Enter a URL to scan</label>
+              <input
+                id="home-url-input"
+                name="url"
+                type="url"
+                class="input mono"
+                placeholder="https://example.com/login"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+            </div>
+            <button id="home-scan-btn" type="submit" class="btn btn-primary">
+              Scan URL
+            </button>
+          </form>
+
+          <p class="form-hint">
+            Only <span class="mono">http://</span> and <span class="mono">https://</span> URLs are
+            accepted. Submitted links are treated as untrusted text and are never visited by the server.
+          </p>
+
+          <div id="home-loading" class="loading-box hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Analyzing URL structure with PhishGuard heuristic rules...</span>
+          </div>
+
+          <div id="home-alert" class="alert hidden" role="alert"></div>
+        </section>
+
+        <!-- How Scanning Works (Brief Explanation) + Latest Checked Safe URL -->
+        <section class="section grid-2" aria-label="Scanner overview and latest safe URL">
+          <article class="card">
+            <h2 class="section-title">How URL Scanning Works</h2>
+            <p class="section-subtitle">Transparent string inspection — zero external page visits</p>
+            <p style="margin-top: 0.9rem; color: var(--text-secondary);">
+              When you submit a link, PhishGuard breaks the URL into its components (scheme,
+              subdomains, hostname, and path) and evaluates configurable cybersecurity rules such as
+              raw IP hosts, <span class="mono">@</span> masking symbols, excessive subdomains, and
+              brand-impersonation patterns.
+            </p>
+            <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">
+              Currently powered by a deterministic <strong>Rule-Based Heuristic Engine</strong> (not
+              AI or machine learning yet). Always treat results as decision support rather than a
+              guarantee.
+            </p>
+          </article>
+
+          <article class="card" aria-live="polite">
+            <div class="section-header" style="margin-bottom: 0.75rem;">
+              <div>
+                <h2 class="section-title">Latest Checked Safe URL</h2>
+                <p class="section-subtitle">From actual SQLite scan records</p>
+              </div>
+              <span id="latest-safe-badge" class="badge badge-neutral">Checking...</span>
+            </div>
+
+            <div id="latest-safe-content">
+              <p style="color: var(--text-muted);">Loading latest scan record...</p>
+            </div>
+
+            <p class="alert alert-info" style="margin-top: 1rem; font-size: 0.85rem;">
+              <strong>Important:</strong> A <em>Likely Safe</em> result only means no strong URL
+              structure warnings were triggered. It does <strong>not</strong> guarantee that a website
+              is harmless or trustworthy.
+            </p>
+          </article>
+        </section>
+
+        <!-- Live Database Statistics -->
+        <section class="section" aria-labelledby="stats-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="stats-heading" class="section-title">Live Security Statistics</h2>
+              <p id="stats-subtitle" class="section-subtitle">
+                Calculated directly from real records stored in SQLite (never fabricated).
+              </p>
+            </div>
+            <a href="history.html" class="btn btn-secondary btn-sm">View Scan History</a>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat-card">
+              <div id="stat-total-scans" class="stat-value">0</div>
+              <div class="stat-label">Total URLs Scanned</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-safe-scans" class="stat-value" style="color: var(--safe);">0</div>
+              <div class="stat-label">Likely Safe Results</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-high-risk" class="stat-value" style="color: var(--danger);">0</div>
+              <div class="stat-label">High Risk Detected</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-total-reports" class="stat-value" style="color: var(--accent-blue);">0</div>
+              <div class="stat-label">Community Reports Submitted</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How It Works (3 Steps) -->
+        <section class="section" aria-labelledby="steps-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="steps-heading" class="section-title">How PhishGuard Works in 3 Steps</h2>
+              <p class="section-subtitle">Simple, safe, and explainable URL checks</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="step-number">1</div>
+              <h3>Enter URL</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.45rem;">
+                Paste any suspicious <span class="mono">http://</span> or
+                <span class="mono">https://</span> link you received via email, SMS, QR code, or
+                chat without opening it in your browser.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="step-number">2</div>
+              <h3>Analyze URL</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.45rem;">
+                Our backend validates the format and runs configurable heuristic checks on domain
+                patterns, length, symbols, subdomains, and risky combinations.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="step-number">3</div>
+              <h3>View Results</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.45rem;">
+                Review a transparent 0–100 heuristic score, risk level, exact triggered rules, and
+                practical next steps to stay safe.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Educational Cards -->
+        <section class="section" aria-labelledby="edu-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="edu-heading" class="section-title">Common Phishing Attacks to Watch For</h2>
+              <p class="section-subtitle">
+                Build your personal defence by recognizing everyday attacker tricks.
+              </p>
+            </div>
+            <a href="learn.html" class="btn btn-secondary btn-sm">Explore All 10 Guides</a>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="badge badge-purple">Lookalike Domains</span>
+              <h3 style="margin-top: 0.75rem;">URL Spoofing</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.45rem; font-size: 0.93rem;">
+                Attackers swap characters (like <span class="mono">paypa1</span> instead of
+                <span class="mono">paypal</span>) or stack brand names inside subdomains to fool
+                quick glances.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-suspicious">Mobile Threats</span>
+              <h3 style="margin-top: 0.75rem;">Smishing &amp; QR Phishing</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.45rem; font-size: 0.93rem;">
+                Urgent SMS alerts or tampered QR stickers often hide fake banking or delivery links
+                behind URL shorteners.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-high">Credential Theft</span>
+              <h3 style="margin-top: 0.75rem;">Fake Login Pages</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.45rem; font-size: 0.93rem;">
+                Cloned sign-in portals frequently use HTTPS padlocks too. Always verify the real
+                domain before entering any password or OTP.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>PhishGuard</h4>
+            <p>
+              Detect Suspicious Links. Browse with Confidence. An educational, transparent URL risk
+              analysis dashboard built for learning cybersecurity fundamentals.
+            </p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="scan.html">Scan URL</a></li>
+              <li><a href="history.html">Scan History</a></li>
+              <li><a href="report.html">Report Phishing</a></li>
+              <li><a href="learn.html">Learn</a></li>
+              <li><a href="about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Responsible Use</h4>
+            <p>
+              PhishGuard provides automated heuristic risk assessments, not guarantees of safety.
+              Never use this tool to test or attack systems you do not own. Always verify sensitive
+              websites through official bookmarks.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PhishGuard v1 &bull; Rule-Based Heuristic Detector (Non-ML)</span>
+          <span>Local SQLite Storage &bull; Never visits user-submitted URLs</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>

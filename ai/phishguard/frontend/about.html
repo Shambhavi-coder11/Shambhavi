@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — PhishGuard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" class="brand-logo" />
+          <span>
+            PhishGuard
+            <span class="brand-tagline">Detect Suspicious Links. Browse with Confidence.</span>
+          </span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary navigation">
+          <ul id="nav-links" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="scan.html">Scan URL</a></li>
+            <li><a href="history.html">Scan History</a></li>
+            <li><a href="report.html">Report Phishing</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="page-header">
+          <h1>About PhishGuard</h1>
+          <p>
+            Understanding the problem PhishGuard solves, how the current rule-based engine works,
+            its honest limitations, and our roadmap toward machine learning.
+          </p>
+        </div>
+
+        <section class="grid-2">
+          <article class="card">
+            <h2 class="section-title">The Problem We Aim to Solve</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.75rem;">
+              Phishing links arrive daily via emails, SMS messages, QR codes, and social media chats.
+              Many people only realize a link is dangerous after opening it or typing credentials into
+              a fake login page.
+            </p>
+            <p style="color: var(--text-secondary); margin-top: 0.75rem;">
+              PhishGuard gives users a safe place to inspect a suspicious URL's structure, understand
+              <strong>why</strong> a link looks risky in plain language, and learn everyday habits
+              that reduce phishing risk.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="section-title">How the Current Detector Works</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.75rem;">
+              The current version uses a <strong>configurable rule-based heuristic engine</strong>
+              written in Node.js—not machine learning. It parses submitted URLs strictly as strings
+              and never visits, fetches, or follows redirects on target websites.
+            </p>
+            <p style="color: var(--text-secondary); margin-top: 0.75rem;">
+              Each triggered rule (such as an IP address host, <span class="mono">@</span> masking,
+              excessive subdomains, lookalike domain patterns, or risky feature combinations)
+              contributes a documented weight toward a 0–100 heuristic score.
+            </p>
+          </article>
+        </section>
+
+        <section class="section grid-2">
+          <article class="card">
+            <span class="badge badge-safe">Implemented Today (v1)</span>
+            <h2 class="section-title" style="margin-top: 0.75rem;">Current Features</h2>
+            <ul class="clean-list" style="margin-top: 0.85rem;">
+              <li>Responsive multi-page frontend built with HTML5, CSS3, and Vanilla JavaScript.</li>
+              <li>REST API powered by Node.js and Express with rate limiting and security headers.</li>
+              <li>Local SQLite persistence for scan history and phishing reports using parameterized queries.</li>
+              <li>Explainable rule-based URL inspection with SSRF-safe non-fetching architecture.</li>
+              <li>10 beginner-friendly cybersecurity guides and a local report review queue.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-purple">Planned Next (Stage 4)</span>
+            <h2 class="section-title" style="margin-top: 0.75rem;">Future Machine Learning Plan</h2>
+            <ul class="clean-list" style="margin-top: 0.85rem;">
+              <li>Curate and document a legally usable, deduplicated labelled phishing URL dataset.</li>
+              <li>Extract non-visiting lexical URL features and prevent train/test data leakage.</li>
+              <li>Train and evaluate a baseline scikit-learn classifier (precision, recall, F1, false-positive rate).</li>
+              <li>Serve predictions from a separate Python FastAPI service while keeping rule-based detection as a fallback.</li>
+              <li>Clearly display whether each result came from the ML model or the heuristic engine.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section grid-2">
+          <article class="card">
+            <h2 class="section-title">Current Limitations</h2>
+            <ul class="clean-list" style="margin-top: 0.85rem;">
+              <li>
+                <strong>No ML or page-content inspection yet:</strong> Clean-looking URLs hosted on
+                compromised legitimate sites may score as <em>Likely Safe</em>.
+              </li>
+              <li>
+                <strong>No live external reputation feeds:</strong> PhishGuard does not query paid
+                threat intelligence APIs or follow URL shortener redirects.
+              </li>
+              <li>
+                <strong>Single-user local development mode:</strong> Scan history and reports are not
+                protected by user authentication yet; user accounts must be added before public hosting.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2 class="section-title">Responsible Use</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.85rem;">
+              PhishGuard is built strictly for defensive awareness, education, and personal link
+              verification. Do not rely on automated risk scores as a guarantee of safety, and never
+              interact with suspected phishing sites using real credentials.
+            </p>
+            <div class="alert alert-warning" style="margin-top: 1rem;">
+              <strong>Reminder:</strong> Automated risk assessments assist your judgement — when in
+              doubt, navigate directly to official websites using saved bookmarks.
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>PhishGuard</h4>
+            <p>Detect Suspicious Links. Browse with Confidence.</p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="scan.html">Scan URL</a></li>
+              <li><a href="history.html">Scan History</a></li>
+              <li><a href="report.html">Report Phishing</a></li>
+              <li><a href="learn.html">Learn</a></li>
+              <li><a href="about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Responsible Use</h4>
+            <p>Clearly separates implemented rule-based features from future ML goals.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PhishGuard v1 &bull; Rule-Based Heuristic Detector (Non-ML)</span>
+          <span>Local SQLite Storage &bull; Never visits user-submitted URLs</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+  </body>
+</html>

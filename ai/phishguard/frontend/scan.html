@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scan URL — PhishGuard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" class="brand-logo" />
+          <span>
+            PhishGuard
+            <span class="brand-tagline">Detect Suspicious Links. Browse with Confidence.</span>
+          </span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary navigation">
+          <ul id="nav-links" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="scan.html">Scan URL</a></li>
+            <li><a href="history.html">Scan History</a></li>
+            <li><a href="report.html">Report Phishing</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="page-header">
+          <h1>URL Scanner</h1>
+          <p>
+            Paste any <span class="mono">http://</span> or <span class="mono">https://</span> web
+            address below to inspect its structure using PhishGuard's rule-based heuristic detector.
+          </p>
+        </div>
+
+        <section class="card" aria-labelledby="scanner-form-title">
+          <h2 id="scanner-form-title" class="section-title">Analyze a Suspicious Link</h2>
+          <p class="section-subtitle">
+            Every submitted URL is treated strictly as untrusted text — PhishGuard never opens,
+            fetches, or follows redirects on user-submitted URLs.
+          </p>
+
+          <form id="scanner-form" style="margin-top: 1.25rem;" novalidate>
+            <div class="form-group">
+              <label for="scan-url-input" class="form-label">Target URL (HTTP or HTTPS)</label>
+              <div class="scan-form">
+                <div class="scan-input-wrap">
+                  <input
+                    id="scan-url-input"
+                    name="url"
+                    type="url"
+                    class="input mono"
+                    placeholder="https://example.com/account/login"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                  />
+                </div>
+                <button id="scan-submit-btn" type="submit" class="btn btn-primary">
+                  Scan URL
+                </button>
+              </div>
+              <p class="form-hint">
+                Rejected automatically: empty input, spaces, malformed domains, or unsafe schemes
+                such as <span class="mono">javascript:</span>, <span class="mono">data:</span>,
+                <span class="mono">file:</span>, or <span class="mono">ftp://</span>.
+              </p>
+            </div>
+          </form>
+
+          <div class="sample-bar" aria-label="Test URL examples">
+            <span class="sample-label">Try a test example:</span>
+            <button
+              type="button"
+              class="chip-btn sample-url-btn"
+              data-url="https://www.wikipedia.org/wiki/Phishing"
+            >
+              Clean Wikipedia URL
+            </button>
+            <button
+              type="button"
+              class="chip-btn sample-url-btn"
+              data-url="https://bit.ly/3xSampleLink"
+            >
+              Shortened URL (Context Needed)
+            </button>
+            <button
+              type="button"
+              class="chip-btn sample-url-btn"
+              data-url="http://192.168.1.45/secure-login-verify-account/update/banking?otp=confirm"
+            >
+              IP + Keyword Phishing Pattern
+            </button>
+            <button
+              type="button"
+              class="chip-btn sample-url-btn"
+              data-url="https://login.microsoft.com@verify-account-paypa1.tk/secure/signin"
+            >
+              @ Masking + Lookalike Domain
+            </button>
+          </div>
+
+          <div id="scan-loading" class="loading-box hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Running heuristic rules and saving scan record...</span>
+          </div>
+
+          <div id="scan-alert" class="alert hidden" role="alert"></div>
+        </section>
+
+        <section class="section grid-2" aria-label="Scanner guarantees and safety notes">
+          <article class="card-subtle">
+            <h3>What PhishGuard Checks</h3>
+            <ul class="clean-list" style="margin-top: 0.75rem;">
+              <li>URL character length and excessive path obfuscation</li>
+              <li>Subdomain depth and unusual hostname structure</li>
+              <li>Raw IP addresses instead of registered domain names</li>
+              <li>Known URL shorteners and <span class="mono">@</span> destination masking</li>
+              <li>Lookalike brand spellings, punycode (<span class="mono">xn--</span>), and risky combinations</li>
+            </ul>
+          </article>
+
+          <article class="card-subtle">
+            <h3>Important Limitations</h3>
+            <ul class="clean-list" style="margin-top: 0.75rem;">
+              <li>Initial v1 uses deterministic heuristic rules — not an AI/ML model yet.</li>
+              <li>HTTPS alone never proves a site is safe; attackers also obtain free SSL certificates.</li>
+              <li>URL shorteners or unfamiliar domain extensions require context before concluding malice.</li>
+              <li>This tool does not perform live external reputation lookups or visit webpages.</li>
+            </ul>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>PhishGuard</h4>
+            <p>Detect Suspicious Links. Browse with Confidence.</p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="scan.html">Scan URL</a></li>
+              <li><a href="history.html">Scan History</a></li>
+              <li><a href="report.html">Report Phishing</a></li>
+              <li><a href="learn.html">Learn</a></li>
+              <li><a href="about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Responsible Use</h4>
+            <p>
+              This tool provides automated heuristic risk assessments, not a guarantee of safety.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PhishGuard v1 &bull; Rule-Based Heuristic Detector (Non-ML)</span>
+          <span>Local SQLite Storage &bull; Never visits user-submitted URLs</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/scan.js"></script>
+  </body>
+</html>

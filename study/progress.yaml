@@ -1,0 +1,21 @@
+meta:
+  student_year: 3
+  branch: "B.Tech Computer Science & Engineering"
+  study_mode: "Hinglish + Active Recall (Zero Copy-Pen)"
+  last_updated: "2026-12-03"
+
+summary:
+  total_topics: 0
+  completed: 0
+  in_progress: 0
+  pending: 0
+  revision_due: 0
+
+current_focus:
+  subject: "Pending Syllabus PDF"
+  topic: "Upload syllabus PDF into wiki/raw/syllabus/ to start"
+  target_next: []
+
+daily_habit:
+  streak_days: 0
+  last_session_date: "2026-12-03"

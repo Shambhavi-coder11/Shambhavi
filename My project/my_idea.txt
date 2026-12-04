@@ -1,0 +1,468 @@
+# PROJECT: PHISHGUARD – AI-BASED PHISHING URL DETECTION AND RISK ANALYSIS SYSTEM
+
+Act as a senior full-stack developer, UI/UX designer, backend engineer, and cybersecurity specialist.
+
+Build a complete, fully functional, responsive full-stack web application named **PhishGuard**.
+
+This is a college minor project for a third-year Computer Science Engineering student.
+
+IMPORTANT: I do not want just a frontend prototype or a static website. I want a complete working application where the frontend, backend, APIs, and database are properly connected.
+
+Do not create buttons that do nothing. Every feature must have its actual functionality.
+
+Communication:
+- Fetch API for frontend-backend communication.
+- JSON for request and response data.
+
+Security:
+- Input validation.
+- Password hashing using bcrypt.
+- JWT authentication.
+- Environment variables for sensitive credentials.
+- Proper error handling.
+
+Keep the code clean, modular, and beginner-friendly.
+
+## 2. WEBSITE DESIGN
+
+Create a modern cybersecurity-themed interface.
+
+Design requirements:
+- Primary background: Dark navy blue (#12304A).
+- Secondary background: #0B1F33.
+- Accent color: Cyan (#00C2FF).
+- Use white text with appropriate contrast.
+- Modern cards with rounded corners.
+- Smooth hover effects and subtle animations.
+- Professional typography.
+- Responsive layout for desktop, tablet, and mobile.
+
+The website should look like a professional cybersecurity product, not a basic college project template.
+
+Website name: PhishGuard
+
+Tagline: "Your First Line of Defence Against Phishing."
+
+Create a consistent navigation bar with:
+1. Home
+2. Scan URL
+3. Scan History
+4. Report Phishing
+5. Learn
+6. Login / Register
+
+## 3. HOME PAGE
+
+Create an attractive homepage containing:
+
+A. Hero Section
+- Heading: "Stay One Step Ahead of Phishing."
+- Short description explaining how PhishGuard helps identify suspicious URLs.
+- A URL input field.
+- A Scan Now button.
+- A safe sample URL displayed below the input field.
+- A link to learn about phishing.
+
+B. How It Works
+Display three steps:
+1. Enter a suspicious URL.
+2. Analyze its characteristics.
+3. Get a risk assessment.
+
+C. Features
+Create cards for:
+- Phishing URL Detection
+- Risk Analysis
+- Scan History
+- Report Phishing
+- Cybersecurity Awareness
+
+D. Statistics
+Display actual database-based statistics where possible, such as:
+- Total URLs scanned.
+- Total phishing reports submitted.
+- Total high-risk URLs detected.
+
+Do not use fake live statistics. If there is no data, show zero.
+
+## 4. URL SCANNER – MAIN FUNCTIONALITY
+
+This is the most important feature of the project.
+
+Create a URL scanning section with:
+- URL input field.
+- Scan button.
+- Loading animation while scanning.
+- Clear result section.
+
+When a user enters a URL and clicks Scan:
+
+Frontend:
+1. Validate that the input is not empty.
+2. Send the URL to the backend using a POST request.
+3. Display a loading indicator.
+4. Receive the backend response.
+5. Display the risk assessment and reasons.
+
+Backend:
+Create an endpoint:
+
+POST /api/scan
+
+The backend must:
+1. Validate and normalize the URL.
+2. Extract URL characteristics.
+3. Analyze suspicious patterns.
+4. Calculate a risk score.
+5. Classify the URL.
+6. Save the scan result in MongoDB.
+7. Return the result to the frontend.
+
+Analyze these URL characteristics:
+
+- Total URL length.
+- Presence of IP address instead of domain name.
+- Number of subdomains.
+- Presence of suspicious symbols such as @.
+- Use of URL shortening services.
+- Suspicious words such as login, verify, update, account, secure, banking.
+- Unusual domain patterns.
+- Presence of HTTPS.
+- Suspicious use of hyphens.
+
+Create a transparent rule-based scoring mechanism.
+
+For the first version, use a configurable heuristic scoring system. Clearly document how each feature contributes to the score. Do not treat any individual characteristic, including HTTPS, as proof that a URL is safe or malicious.
+
+Classification:
+
+0–29: Likely Safe
+
+30–59: Suspicious
+
+60–100: High Risk
+
+The scoring system must be consistent and the maximum score must be 100.
+
+IMPORTANT:
+- Do not use random results.
+- Do not automatically classify every HTTPS URL as safe.
+- Do not claim that the system guarantees detection.
+- Do not visit or execute the submitted URL.
+- Perform analysis on the URL string only.
+- Explain that the current version uses rule-based detection, not machine learning.
+
+Result page should display:
+
+1. Entered URL.
+2. Risk score out of 100.
+3. Classification.
+4. Detected suspicious characteristics.
+5. Reasons behind the result.
+6. Recommendations for the user.
+7. Scan date and time.
+
+Use different visual indicators for the three risk levels.
+
+## 5. SCAN HISTORY
+
+Create a fully functional Scan History page.
+
+Requirements:
+- Display previously scanned URLs.
+- Store scan results in MongoDB.
+- Show URL, risk score, classification, and scan date.
+- Add a search feature.
+- Add filters for Likely Safe, Suspicious, and High Risk.
+- Add a button to view complete scan details.
+- Add a delete option.
+
+Create backend endpoints:
+
+GET /api/scans
+GET /api/scans/:id
+DELETE /api/scans/:id
+
+Users should only be able to access their own scan history.
+
+## 6. REPORT PHISHING
+
+Create a Report Phishing page.
+
+Provide a form containing:
+- Suspicious URL.
+- Website or platform name (optional).
+- Reason for reporting.
+- Additional description (optional).
+
+When the user submits the form:
+1. Validate the information.
+2. Send it to the backend.
+3. Store the report in MongoDB.
+4. Display a success message.
+5. Clear the form after successful submission.
+
+Create endpoints:
+
+POST /api/reports
+GET /api/reports
+
+Create a database collection for phishing reports.
+
+Prevent duplicate reports where appropriate.
+
+Do not automatically mark a submitted URL as a confirmed phishing website. Treat user submissions as unverified reports.
+
+## 7. LEARN – CYBERSECURITY AWARENESS
+
+Create an educational section with separate cards and detailed content for:
+
+1. What is Phishing?
+2. Smishing – Phishing through SMS.
+3. Fake Login Pages.
+4. QR Code Phishing.
+5. Social Engineering.
+6. How to Identify Suspicious Links.
+7. How to Stay Safe Online.
+
+Each topic should contain:
+- Simple explanation.
+- Realistic example.
+- Common warning signs.
+- Prevention tips.
+
+Use beginner-friendly language so even non-technical users can understand it.
+
+Add a clean and interactive learning interface.
+
+## 8. USER AUTHENTICATION
+
+Create functional Register and Login pages.
+
+Registration fields:
+- Full name.
+- Email.
+- Password.
+- Confirm password.
+
+Login fields:
+- Email.
+- Password.
+
+Backend requirements:
+- Hash passwords using bcrypt.
+- Store users in MongoDB.
+- Authenticate users using JWT.
+- Protect private API routes using authentication middleware.
+- Add logout functionality.
+- Do not store plain-text passwords.
+
+After login, users should be able to access their personal scan history and reports.
+
+## 9. DATABASE STRUCTURE
+
+Create the following MongoDB collections:
+
+A. Users
+- _id
+- name
+- email
+- password
+- createdAt
+
+B. ScanHistory
+- _id
+- userId
+- url
+- riskScore
+- classification
+- detectedFeatures
+- reasons
+- recommendations
+- scannedAt
+
+C. PhishingReports
+- _id
+- userId
+- url
+- platformName
+- reason
+- description
+- status
+- createdAt
+
+Use proper Mongoose schemas and relationships.
+
+## 10. FRONTEND AND BACKEND CONNECTIVITY
+
+This requirement is extremely important.
+
+Do not create separate frontend and backend features that are not connected.
+
+Implement the following complete data flows:
+
+FLOW 1 – URL SCANNING
+
+User enters URL
+→ React frontend
+→ Fetch API
+→ Express POST /api/scan
+→ URL analysis service
+→ Risk score calculation
+→ MongoDB stores result
+→ Backend sends JSON response
+→ Frontend displays risk assessment.
+
+FLOW 2 – SCAN HISTORY
+
+User opens Scan History
+→ Frontend requests GET /api/scans
+→ Backend authenticates user
+→ MongoDB retrieves their records
+→ Backend returns JSON
+→ Frontend displays scan history.
+
+FLOW 3 – PHISHING REPORT
+
+User submits report
+→ Frontend sends POST /api/reports
+→ Backend validates report
+→ MongoDB stores report
+→ Backend returns success response
+→ Frontend displays confirmation.
+
+FLOW 4 – AUTHENTICATION
+
+User registers or logs in
+→ Frontend sends request to backend
+→ Backend validates credentials
+→ Password is checked or hashed
+→ JWT token is generated
+→ Frontend maintains authenticated session
+→ Protected pages and APIs become accessible.
+
+Create a centralized frontend API service so all frontend components communicate with the backend consistently.
+
+Use environment variables for API base URLs and database credentials.
+
+Never expose MongoDB credentials or JWT secrets in frontend code.
+
+## 11. BACKEND PROJECT STRUCTURE
+
+Organize backend files into:
+
+backend/
+- server.js
+- config/
+  - db.js
+- models/
+  - User.js
+  - ScanHistory.js
+  - PhishingReport.js
+- routes/
+  - authRoutes.js
+  - scanRoutes.js
+  - reportRoutes.js
+- controllers/
+  - authController.js
+  - scanController.js
+  - reportController.js
+- middleware/
+  - authMiddleware.js
+  - errorMiddleware.js
+- services/
+  - urlAnalyzer.js
+  - riskScoring.js
+
+Frontend should have reusable components, pages, services, and styles.
+
+## 12. ERROR HANDLING
+
+Handle:
+- Empty URL.
+- Invalid URL format.
+- Invalid login credentials.
+- Duplicate email registration.
+- Database connection failure.
+- Backend server failure.
+- Missing authentication token.
+- Unauthorized requests.
+- Invalid report submissions.
+
+Display understandable error messages instead of crashing.
+
+## 13. FUTURE MACHINE LEARNING INTEGRATION
+
+Do not implement machine learning in this initial version.
+
+However, design the URL analysis service in a modular way so a machine learning model can be integrated later.
+
+In the future, the system should be able to:
+- Extract URL features.
+- Send features to a trained ML model.
+- Predict phishing or legitimate URLs.
+- Combine ML predictions with rule-based analysis.
+- Improve detection accuracy using labelled datasets.
+
+Keep the detection logic separate from the frontend.
+
+## 14. TESTING AND COMPLETION
+
+After development:
+
+1. Test frontend-backend communication.
+2. Test all API endpoints.
+3. Test MongoDB connection.
+4. Test registration and login.
+5. Test URL scanning with different URL examples.
+6. Test scan history retrieval.
+7. Test phishing report submission.
+8. Test unauthorized access.
+9. Test responsive design.
+10. Fix errors before declaring the project complete.
+
+Do not use hardcoded frontend data as a substitute for actual backend functionality.
+
+If database credentials are missing, provide clear instructions to configure them. Do not falsely claim that database storage is working.
+
+## 15. FINAL DELIVERABLES
+
+Build the actual working application, not just a design or project explanation.
+
+Provide:
+
+- Complete frontend source code.
+- Complete backend source code.
+- MongoDB database connection.
+- All REST API endpoints.
+- Proper frontend-backend connectivity.
+- Environment variable examples.
+- package.json files.
+- Instructions to install dependencies.
+- Instructions to run frontend and backend.
+- Instructions to configure MongoDB Atlas.
+- API documentation.
+- A simple explanation of how frontend, backend, APIs, and database communicate.
+
+IMPORTANT FINAL INSTRUCTIONS:
+
+Work step by step, but complete the entire application.
+
+Prioritize functional implementation over visual appearance.
+
+Do not skip backend functionality.
+
+Do not leave TODO comments instead of implementing features.
+
+Do not generate fake success messages.
+
+If any external configuration is required, explain exactly what I need to do.
+
+I am a beginner in backend development, so keep the code readable and explain the important connections between files.
+
+The final result must be a fully connected and functional PhishGuard full-stack web application.
+apn ko pura plan bna ke implement krna h taki mai jab 'ok' bolu tb aap hi khud end to end implement kr ske.
+apko google harness engineering 2.0,apko AI ki harness engineering ka use krna h, apko mera prompt,mera decision sbko docs m rkhna h jo ki kabhi bhi stale na ho source of truth code press rhega isiliye docs chote rhenge.
+technology MERN use kre?kyunki mai soch rhi thi kiii kya isse cloudeflare ke free stack pr deploye kru? kii vercel pr depoy kru? dono m hi mai godaddy yaa bigrocks se kharundungi.
+cloudflare pr DNS record bnega,apko m API key dungi cloudflare kii apko apne ap m cloudflare ka MCB yaa install krna h apko koi samasya ho toh merese puchna hmesha truthful rhna or honest rhna.
+apke andar agar context nhi ho toh mujhe se puchna.

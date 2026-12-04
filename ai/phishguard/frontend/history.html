@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scan History — PhishGuard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" class="brand-logo" />
+          <span>
+            PhishGuard
+            <span class="brand-tagline">Detect Suspicious Links. Browse with Confidence.</span>
+          </span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary navigation">
+          <ul id="nav-links" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="scan.html">Scan URL</a></li>
+            <li><a href="history.html">Scan History</a></li>
+            <li><a href="report.html">Report Phishing</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="page-header">
+          <h1>Scan History</h1>
+          <p>
+            Review past URL scans stored in the local SQLite database. Search by URL or filter by
+            classification.
+          </p>
+        </div>
+
+        <div class="alert alert-info" style="margin-top: 0; margin-bottom: 1.5rem;">
+          <strong>Local Development Notice:</strong> In this initial single-user version, scan
+          history is stored in SQLite without user accounts. Before deploying publicly, add user
+          authentication and ensure each user can only access their own scan records.
+        </div>
+
+        <section class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <label for="history-search" class="sr-only">Search scan history by URL</label>
+              <input
+                id="history-search"
+                type="search"
+                class="input"
+                placeholder="Search scanned URLs (e.g., paypal, bit.ly, 192.168)..."
+              />
+            </div>
+
+            <div class="filter-box">
+              <label for="history-filter" class="sr-only">Filter by classification</label>
+              <select id="history-filter" class="select">
+                <option value="All">All Classifications</option>
+                <option value="Likely Safe">Likely Safe</option>
+                <option value="Suspicious">Suspicious</option>
+                <option value="High Risk">High Risk</option>
+              </select>
+            </div>
+
+            <button id="history-refresh-btn" type="button" class="btn btn-secondary">
+              Refresh
+            </button>
+          </div>
+
+          <div id="history-loading" class="loading-box" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading scan history from SQLite...</span>
+          </div>
+
+          <div id="history-alert" class="alert hidden" role="alert"></div>
+
+          <div id="history-empty" class="empty-state hidden">
+            <h3>No Scan Records Found</h3>
+            <p style="margin-bottom: 1rem;">
+              No scans match your current filter, or no URLs have been scanned yet.
+            </p>
+            <a href="scan.html" class="btn btn-primary">Scan Your First URL</a>
+          </div>
+
+          <div id="history-table-wrap" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>URL</th>
+                  <th>Date &amp; Time</th>
+                  <th>Classification</th>
+                  <th>Heuristic Score</th>
+                  <th>Detection Method</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>PhishGuard</h4>
+            <p>Detect Suspicious Links. Browse with Confidence.</p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="scan.html">Scan URL</a></li>
+              <li><a href="history.html">Scan History</a></li>
+              <li><a href="report.html">Report Phishing</a></li>
+              <li><a href="learn.html">Learn</a></li>
+              <li><a href="about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Responsible Use</h4>
+            <p>Scanned URLs are rendered as non-clickable text for safety.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PhishGuard v1 &bull; Rule-Based Heuristic Detector (Non-ML)</span>
+          <span>Local SQLite Storage &bull; Never visits user-submitted URLs</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/history.js"></script>
+  </body>
+</html>

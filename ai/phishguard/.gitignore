@@ -1,0 +1,16 @@
+# Dependencies & environment
+node_modules/
+.env
+.env.*
+!.env.example
+
+# SQLite database files
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+backend/database/*.sqlite*
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db

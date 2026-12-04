@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="PhishGuard shield logo">
+  <defs>
+    <linearGradient id="pgGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M32 5L10 14v16c0 14.5 9.4 26.8 22 30 12.6-3.2 22-15.5 22-30V14L32 5z" fill="url(#pgGrad)" fill-opacity="0.18" stroke="url(#pgGrad)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M23 32.5l6.2 6.2L42 25.5" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

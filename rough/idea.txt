@@ -1,0 +1,19 @@
+mera naam shambhavi hai mai 3rd year ka student hu mai rehti madhyapradesh se hu  mera purana resume cv yaha rakha hua hai
+C:\Users\user\OneDrive\Desktop\Shambhavi\rough\Shambhavi_CV.pdf
+
+mujhe yaha prr is folder mai ek repositery banani hai jisme ye kaam honge 
+1. apko mujhe mera syllabus complete karana hai mujhe english kamm aati hai mujhe yaad bhi kam chize rhti hai, mera manna hai ki copy pen se lectures ke notes bhi nhi banaata hu, mera syllabus me aapko dungaa pdf mai
+
+2. apko is repository me google harness engineering 2.0 openai ki harnessenginerring guidlines,andre kalpethi ka llm wiki guidlines follow karna hai
+
+3.mene kaha tak padh liya hai ye aapko repository me rakhna hai or kya padhna hai ye bhi repository mai rakhna hai,aapko json yml etc. me rakhna hai, md csv etc. mai chize manage karna hai proper indexing ke saath
+
+4. apko mera linkedin , githud, leetcode humesha update rakhna hai 
+
+5.apko es repositery mai mere resume ki ultra proffesional,elegent, bhari bafri l atex format mai template banani hai ,bin files ko alag rakhna hai, apko naya job ke according resume banana hai , apko mere liye job search karna hai or internship, mai apko apna gmail apne browser mai khol karr rakhungaa, apko linkedin, indeed , naukri.com khol ke dunga usme job dhundna apki responsibility hai, indore ki sabhi companies ke har department mai jaakar request karna hai apko ke agar response aay to mujhe un skills ka liye  taiyaar karo
+
+6. apko mera portfolio taiyaar kara hai 
+
+7. aapko mera isi repositery ,ai github sub module mai mera setup bhi taiyaar karna hai jiske idea mai aapko future mai dungaa , mera cv ek page ka hoga koi bhi area usme khaali nahi hoga , mujhe kya aata hai mujhse li information or isme add karo , mai aapse rozz baat karunga repository ko update karna hai , mere current resume se or meri baaton se jaisa lagg raha ho us type ka cv or resume  banao latest font mai,ultra proffesional hona chahiye, iske liye mere dekstop parr jo software install karna ho karoo, agar aapko kuch karne mai dikkat ss rshi ho permission mai kuvh dikkat ho fasne ke vajayy huesha brutally honest rakhkar ke koshish karo khud se karne ki varna mujhe step batana solve karne ke liye 
+
+8. apko is repositery ko meri private github profile mai rakhna hai, iske liye apko mere laptop par githu install karna hai har kaam ke baad comment push karna

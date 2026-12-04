@@ -1,0 +1,35 @@
+# Task isolation & scratch (OpenAI Harness Engineering)
+.work/
+*.tmp
+*.bak
+
+# LaTeX intermediate / bin files (keep bin files separate from source & output)
+resume/bin/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+
+# Secrets / credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/

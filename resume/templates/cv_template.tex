@@ -1,0 +1,132 @@
+% !TEX program = pdflatex
+% 1-Page Ultra-Professional Resume Template
+% Build via resume/build.ps1 so all .aux/.log/.out bin files go to resume/bin/
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.42in, bottom=0.42in, left=0.48in, right=0.48in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage[none]{hyphenat}
+
+% Palette: Deep Slate Navy + Neutral Charcoal
+\definecolor{primary}{HTML}{16324F}
+\definecolor{accent}{HTML}{2A6F97}
+\definecolor{muted}{HTML}{4A5568}
+\definecolor{rulecol}{HTML}{CBD5E1}
+
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section heading format
+\titleformat{\section}
+  {\color{primary}\bfseries\fontsize{10.5}{12}\selectfont}
+  {}{0em}{\MakeUppercase}[\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+% Compact bullet lists
+\setlist[itemize]{leftmargin=1.25em, itemsep=2.2pt, parsep=0pt, topsep=3pt, partopsep=0pt}
+
+\newcommand{\resumeItem}[2]{
+  \vspace{1pt}
+  \textbf{#1} \hfill \textit{\color{muted}\small #2} \\
+}
+
+\begin{document}
+
+% ==================== HEADER ====================
+\begin{center}
+  {\fontsize{21}{24}\selectfont\bfseries\color{primary} SHAMBHAVI} \\[3pt]
+  {\fontsize{10}{12}\selectfont\color{accent}\bfseries B.Tech Computer Science \& Engineering (3rd Year) \textbar{} Software, AI \& Cybersecurity} \\[4pt]
+  {\small\color{muted}
+    \textbf{Location:} Indore / Madhya Pradesh \quad\textbar{}\quad
+    \textbf{Phone:} [Add Phone] \quad\textbar{}\quad
+    \textbf{Email:} \href{mailto:email@example.com}{[Add Email]} \\
+    \textbf{LinkedIn:} [Add LinkedIn URL] \quad\textbar{}\quad
+    \textbf{GitHub:} \href{https://github.com/Shambhavi-coder11}{github.com/Shambhavi-coder11} \quad\textbar{}\quad
+    \textbf{Portfolio:} [Add Portfolio URL]
+  }
+\end{center}
+\vspace{-4pt}
+
+% ==================== PROFESSIONAL SUMMARY ====================
+\section{Professional Summary}
+\small
+Motivated third-year B.Tech CSE student at IIST College with foundational skills in \textbf{C, C++, Java, Python}, and web technologies (\textbf{HTML, CSS, JavaScript}). Currently developing an \textbf{AI-Based Phishing Detection System} combining rule-based URL analysis with AI-driven risk assessment. Certified in Microsoft Generative AI \& Agents in Azure and Microsoft Copilot. Seeking an internship in Software Development, AI, or Cybersecurity to build production-grade solutions and grow rapidly in an engineering team.
+
+% ==================== EDUCATION ====================
+\section{Education}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{Bachelor of Technology (B.Tech) --- Computer Science \& Engineering} & \textbf{2024 -- [Expected Year]} \\
+  \textit{Indore Institute of Science and Technology (IIST), Indore, MP} & \textbf{Year:} 3rd Year \textbar{} \textbf{CGPA:} [Add CGPA] \\
+\end{tabularx}
+\vspace{2pt}
+{\small \textbf{Core Coursework:} Data Structures \& Algorithms, Object-Oriented Programming (C++/Java), Database Management Systems, Operating Systems, Computer Networks, Web Technologies, Artificial Intelligence Fundamentals.}
+
+% ==================== TECHNICAL SKILLS ====================
+\section{Technical Skills}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{Programming Languages:} & C, C++, Java, Python \\
+  \textbf{Web Technologies:} & HTML5, CSS3, JavaScript (ES6+) \\
+  \textbf{Focus Areas:} & Software Development, Artificial Intelligence, Cybersecurity (Phishing \& URL Analysis) \\
+  \textbf{Tools \& Workflow:} & Git, GitHub, GitHub CLI, VS Code, LaTeX, Structured Prompting \& LLM Workflows \\
+  \textbf{Soft Skills:} & Technical Presentation, Communication, Problem-Solving, Adaptability, Independent Learning, Time Management \\
+\end{tabularx}
+
+% ==================== PROJECTS ====================
+\section{Academic \& Technical Projects}
+\resumeItem{AI-Based Phishing Detection System \textbar{} \normalfont\textit{Minor Project (In Development)}}{Python, Web Tech, AI, Security}
+\begin{itemize}
+  \item Designing a web-based threat detection tool to identify suspicious, deceptive, and potentially fraudulent websites.
+  \item Implementing a layered detection pipeline combining rule-based URL heuristics with AI-driven risk analysis.
+  \item Structuring human-readable risk explanations to help end users make safer browsing decisions.
+  \item \textit{Target Enhancements:} Real-time URL feature extraction, dataset benchmarking, and clean REST API integration.
+\end{itemize}
+
+\vspace{3pt}
+\resumeItem{Personal Career OS \& Portfolio Website \textbar{} \normalfont\textit{Self-Initiated Engineering Setup}}{HTML, CSS, JS, Git, Automation}
+\begin{itemize}
+  \item Built a responsive static developer portfolio alongside a structured Git-backed syllabus and career tracking workspace.
+  \item Configured separated LaTeX build pipelines and automated verification checks for clean documentation hygiene.
+\end{itemize}
+
+\vspace{4pt}
+\resumeItem{\textnormal{\textbf{[Project Slot 3 --- Add Your Next Mini Project / Hackathon / AI Submodule]}}}{[Tech Stack]}
+\begin{itemize}
+  \item Add the real-world problem solved, architecture/tools used, and measurable outcome once built.
+  \item Highlight the core engineering concept applied (e.g., DSA, REST API, Database, or ML model).
+\end{itemize}
+
+% ==================== CERTIFICATIONS & LEARNING ====================
+\section{Certifications \& Continuous Learning}
+\begin{itemize}
+  \item \textbf{Microsoft --- Generative AI and Agents in Azure and Microsoft Copilot:} Completed foundational training on generative AI workflows, cloud AI agents, and productivity tooling.
+  \item \textbf{Active Technical Upskilling:} Practicing Data Structures \& Algorithms on LeetCode alongside core CSE subjects and full-stack / AI-security application development.
+\end{itemize}
+
+% ==================== CAREER OBJECTIVE & AVAILABILITY ====================
+\section{Career Objective \& Availability}
+\small
+To gain practical industry experience, strengthen core software engineering abilities, and contribute to real-world technology teams in Indore or remote roles while growing as a software, AI, and cybersecurity engineer.
+\vspace{2pt}
+\begin{multicols}{2}
+\small
+\begin{itemize}
+  \item \textbf{Availability:} Immediate / Summer Internship (Indore or Remote)
+  \item \textbf{Target Roles:} Software Intern, Web Dev Intern, AI/Security Intern
+  \item \textbf{Work Style:} Fast learner, consistent daily execution, team-ready
+  \item \textbf{Languages:} Hindi (Native), English (Working Proficiency)
+\end{itemize}
+\end{multicols}
+
+\end{document}
