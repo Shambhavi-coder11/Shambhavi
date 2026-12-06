@@ -21,10 +21,16 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Route "Open PhishGuard" to live local backend (port 5000) when available,
-// otherwise keep the static relative link to ../ai/phishguard/frontend/index.html
+// Route "Open PhishGuard" to local backend when running on localhost/file,
+// otherwise open live production site https://phishinguard.in
 const phishguardLinks = document.querySelectorAll(".phishguard-launch");
 async function wirePhishguardLink() {
+  const isLocal =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.protocol === "file:";
+  if (!isLocal) return;
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 800);
   try {
@@ -38,7 +44,7 @@ async function wirePhishguardLink() {
       link.rel = "noopener";
     });
   } catch {
-    // Offline/GitHub Pages fallback uses the relative href in HTML
+    // Keep https://phishinguard.in fallback
   } finally {
     clearTimeout(timer);
   }

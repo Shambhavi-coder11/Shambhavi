@@ -19,12 +19,13 @@ resume/bin/
 Thumbs.db
 .vscode/
 
-# Python / Node
+# Python / Node / Cloudflare build outputs
 __pycache__/
 *.pyc
 .venv/
 node_modules/
 dist/
+.cloudflare/
 
 # Secrets / credentials (NEVER commit)
 .env
