@@ -6,9 +6,11 @@ const cors = require("cors");
 const helmet = require("helmet");
 
 const { getDb } = require("./database/db");
+const authRoutes = require("./routes/authRoutes");
 const scanRoutes = require("./routes/scanRoutes");
 const historyRoutes = require("./routes/historyRoutes");
 const reportRoutes = require("./routes/reportRoutes");
+const chatRoutes = require("./routes/chatRoutes");
 const { createRateLimiter } = require("./middleware/rateLimiter");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
@@ -38,19 +40,32 @@ const allowedOrigins = (
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-app.use(
-  cors({
+app.use((req, res, next) => {
+  const requestHost = req.get("host");
+  return cors({
     origin(origin, callback) {
-      // Allow same-origin, curl, or local file requests with no Origin header
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
+      }
+      try {
+        const originUrl = new URL(origin);
+        if (
+          originUrl.host === requestHost ||
+          originUrl.hostname === "phishinguard.in" ||
+          originUrl.hostname === "www.phishinguard.in" ||
+          originUrl.hostname.endsWith(".vercel.app")
+        ) {
+          return callback(null, true);
+        }
+      } catch {
+        // Invalid Origin header
       }
       const err = new Error("CORS policy blocked this origin.");
       err.statusCode = 403;
       return callback(err);
     },
-  })
-);
+  })(req, res, next);
+});
 
 app.use(express.json({ limit: "32kb" }));
 
@@ -82,13 +97,26 @@ app.get("/api/health", (_req, res) => {
 });
 
 // Core REST API endpoints
+app.use("/api/auth", authRoutes);
 app.use("/api", scanRoutes);
 app.use("/api/history", historyRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Serve static frontend pages directly so one command runs the full app
+const fs = require("fs");
 const frontendDir = path.resolve(__dirname, "..", "frontend");
 app.use(express.static(frontendDir));
+
+// Optional local mounts so Shambhavi's portfolio & CV work seamlessly alongside PhishGuard
+const portfolioDir = path.resolve(__dirname, "..", "..", "..", "portfolio");
+const resumeOutputDir = path.resolve(__dirname, "..", "..", "..", "resume", "output");
+if (fs.existsSync(portfolioDir)) {
+  app.use("/portfolio", express.static(portfolioDir));
+}
+if (fs.existsSync(resumeOutputDir)) {
+  app.use("/resume/output", express.static(resumeOutputDir));
+}
 
 app.use("/api", notFound);
 app.use(errorHandler);
