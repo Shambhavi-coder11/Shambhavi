@@ -11,7 +11,7 @@
     <div class="container nav-inner">
       <a href="#top" class="brand">Shambhavi<span>.dev</span></a>
       <nav class="links" aria-label="Primary navigation">
-        <a href="#phishguard">PhishGuard</a>
+        <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#certifications">Credentials</a>
         <a href="#about">About</a>
@@ -22,21 +22,19 @@
   </header>
 
   <main id="top">
-    <!-- SPLIT HERO WITH STUDIO PORTRAIT -->
+    <!-- SPLIT HERO WITH CIRCULAR PORTRAIT ON RIGHT -->
     <section class="hero container">
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="badge">B.Tech CSE (3rd Year) &bull; IIST Indore, MP</p>
-          <h1>Building reliable software across <span>AI, Web, Data &amp; Cybersecurity</span>.</h1>
+          <h1>Building practical software across <span>AI, Web, Data &amp; Cybersecurity</span>.</h1>
           <p class="subtitle">
             I am <strong>Shambhavi</strong>, a third-year Computer Science &amp; Engineering student from
-            Madhya Pradesh. I build practical full-stack applications with Python, SQL, Node.js, and
-            security-first engineering&mdash;starting with my flagship phishing detector, <strong>PhishGuard</strong>.
+            Madhya Pradesh skilled in Python, SQL, Java, C++, and full-stack web development.
+            Backbone credentials from Cisco, IBM, Python Institute, and Microsoft.
           </p>
           <div class="cta-row">
-            <a href="../ai/phishguard/frontend/index.html" class="btn-primary phishguard-launch" data-page="index.html">
-              Launch PhishGuard
-            </a>
+            <a href="#projects" class="btn-primary">View Projects</a>
             <a href="../resume/output/cv_template.pdf" class="btn-outline" target="_blank" rel="noopener">
               View 1-Page CV
             </a>
@@ -45,7 +43,7 @@
           <div class="hero-stats">
             <div class="stat-pill"><strong>9</strong><span>Verified Credentials</span></div>
             <div class="stat-pill"><strong>24hr</strong><span>IIST Hackathon-2026</span></div>
-            <div class="stat-pill"><strong>13 / 13</strong><span>PhishGuard Tests Passing</span></div>
+            <div class="stat-pill"><strong>Full-Stack</strong><span>PhishGuard Web App</span></div>
           </div>
         </div>
 
@@ -54,7 +52,7 @@
             <div class="portrait-circle">
               <img
                 src="assets/shambhavi-profile.jpg"
-                alt="Shambhavi in a black blazer and white collared shirt"
+                alt="Shambhavi wearing a black blazer and white collared shirt"
                 width="320"
                 height="320"
                 loading="eager"
@@ -72,119 +70,54 @@
       </div>
     </section>
 
-    <!-- FLAGSHIP PROJECT: PHISHGUARD SPOTLIGHT + LIVE LAUNCHER -->
-    <section id="phishguard" class="section container">
-      <div class="section-head">
-        <h2>Flagship Project: PhishGuard</h2>
-        <span id="server-status" class="server-pill" aria-live="polite">Checking PhishGuard backend...</span>
-      </div>
-
-      <div class="spotlight-grid">
-        <article class="card spotlight-info">
-          <div class="project-meta">Full-Stack Cybersecurity Application &bull; Node.js + Express + SQLite</div>
-          <h3>PhishGuard &mdash; Phishing URL Detection &amp; Risk Analysis</h3>
-          <p>
-            A complete web application that evaluates suspicious URLs using a transparent,
-            deterministic rule-based heuristic engine, stores user scan history and phishing reports
-            in SQLite, and educates users on social engineering threats.
-          </p>
-
-          <div class="tags">
-            <span>Node.js</span>
-            <span>Express.js</span>
-            <span>SQLite (node:sqlite)</span>
-            <span>Vanilla JS</span>
-            <span>Helmet + Rate Limit</span>
-            <span>13 Automated Tests</span>
-          </div>
-
-          <div class="launcher-group">
-            <div class="cta-row">
-              <a href="../ai/phishguard/frontend/index.html" class="btn-primary phishguard-launch" data-page="index.html">
-                Open PhishGuard App
-              </a>
-              <a href="../ai/phishguard/frontend/scan.html" class="btn-outline phishguard-launch" data-page="scan.html">
-                URL Scanner
-              </a>
-              <a href="../ai/phishguard/frontend/history.html" class="btn-outline phishguard-launch" data-page="history.html">
-                Scan History
-              </a>
-              <a href="../ai/phishguard/frontend/learn.html" class="btn-outline phishguard-launch" data-page="learn.html">
-                Learn Hub
-              </a>
-            </div>
-            <p class="launcher-note" id="launcher-note">
-              Click any button above to open PhishGuard directly. If the local backend is running on port 5000, full SQLite API mode connects automatically.
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="section container">
+      <h2>Featured Projects</h2>
+      <div class="grid-2">
+        <article class="card project-card">
+          <div>
+            <div class="project-meta">Full-Stack Web Application &bull; Node.js + SQLite</div>
+            <h3>PhishGuard &mdash; Phishing URL Detector</h3>
+            <p>
+              A full-stack cybersecurity web application for scanning suspicious URLs,
+              tracking scan history, reporting phishing links, and learning online safety.
             </p>
-            <div class="card-links">
-              <a href="https://github.com/Shambhavi-coder11/Shambhavi/tree/main/ai/phishguard" target="_blank" rel="noopener">
-                Browse PhishGuard Source Code on GitHub &rarr;
-              </a>
+            <div class="tags">
+              <span>Node.js</span>
+              <span>Express.js</span>
+              <span>SQLite</span>
+              <span>JavaScript</span>
             </div>
+          </div>
+          <div class="project-actions">
+            <a href="../ai/phishguard/frontend/index.html" class="btn-primary phishguard-launch">
+              Open PhishGuard
+            </a>
           </div>
         </article>
 
-        <!-- INTERACTIVE CLIENT-SIDE RULE PREVIEW -->
-        <aside class="card sandbox-card" aria-label="Interactive PhishGuard URL preview">
-          <div class="sandbox-head">
-            <span class="project-meta">Interactive Heuristic Preview</span>
-            <span class="sandbox-sub">Mirrors PhishGuard v1 URL rules</span>
-          </div>
-          <form id="demo-scan-form" class="sandbox-form">
-            <label for="demo-url-input" class="sr-only">Enter a URL to preview risk scoring</label>
-            <input
-              id="demo-url-input"
-              type="text"
-              value="http://192.168.1.50/verify-bank-login@secure-update"
-              placeholder="Enter any URL (e.g. https://example.com)"
-              autocomplete="off"
-            />
-            <button type="submit" class="btn-primary">Preview Score</button>
-          </form>
-
-          <div class="sample-chips" role="group" aria-label="Sample URLs">
-            <button type="button" class="chip-btn" data-url="https://docs.python.org/3/">Safe Docs</button>
-            <button type="button" class="chip-btn" data-url="http://bit.ly/verify-account-login">Shortener + Keywords</button>
-            <button type="button" class="chip-btn" data-url="http://192.168.1.50/verify-bank-login@secure-update">IP + @ Masking</button>
-          </div>
-
-          <div id="demo-result" class="demo-result" aria-live="polite">
-            <div class="score-row">
-              <div>
-                <span class="score-label">Heuristic Risk Score</span>
-                <div class="score-value"><span id="demo-score">0</span><small> / 100</small></div>
-              </div>
-              <span id="demo-badge" class="risk-badge">Likely Safe</span>
-            </div>
-            <div class="score-track" aria-hidden="true">
-              <div id="demo-bar" class="score-bar"></div>
-            </div>
-            <ul id="demo-reasons" class="reason-list"></ul>
-          </div>
-        </aside>
-      </div>
-
-      <!-- SECONDARY SYSTEM BANNER -->
-      <article class="card secondary-project">
-        <div class="secondary-body">
+        <article class="card project-card">
           <div>
             <div class="project-meta">Personal Engineering System &bull; 2026</div>
             <h3>Career &amp; Study Harness OS</h3>
             <p>
-              Git-backed knowledge wiki, spaced-repetition B.Tech syllabus tracker (JSON/YAML/CSV),
-              automated PowerShell repository sensors, and separated LaTeX build pipeline for 1-page tailored CVs.
+              Git-backed study knowledge base, syllabus tracker, automated repository checks,
+              and a 1-page LaTeX CV pipeline built for internship applications.
             </p>
-          </div>
-          <div class="secondary-actions">
             <div class="tags">
-              <span>LaTeX</span><span>PowerShell</span><span>Git</span><span>Markdown</span><span>YAML/JSON</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/Shambhavi-coder11/Shambhavi" target="_blank" rel="noopener">View Repository &rarr;</a>
+              <span>LaTeX</span>
+              <span>PowerShell</span>
+              <span>Git</span>
+              <span>JSON / YAML</span>
             </div>
           </div>
-        </div>
-      </article>
+          <div class="project-actions">
+            <a href="https://github.com/Shambhavi-coder11/Shambhavi" class="btn-outline" target="_blank" rel="noopener">
+              View Repository
+            </a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- TECHNICAL SKILLS -->
@@ -206,7 +139,7 @@
         <div class="card">
           <h3>AI, Data &amp; Cybersecurity</h3>
           <div class="tags">
-            <span>Modern AI</span><span>Prompt Engineering</span><span>Azure AI Agents</span><span>Data Science Basics</span><span>Cybersecurity Basics</span><span>Heuristic URL Analysis</span>
+            <span>Modern AI</span><span>Prompt Engineering</span><span>Azure AI Agents</span><span>Data Science Basics</span><span>Cybersecurity Basics</span>
           </div>
         </div>
         <div class="card">
@@ -352,8 +285,7 @@
           I am a third-year B.Tech Computer Science &amp; Engineering student at Indore Institute of
           Science and Technology (IIST), focused on turning core computer science concepts into clean,
           reliable software. From participating in IIST's 24-hour internal hackathon to building
-          PhishGuard with automated backend tests and SQLite persistence, I learn by shipping real
-          systems and iterating consistently.
+          full-stack web applications, I learn by building real projects and improving consistently.
         </p>
       </div>
     </section>
@@ -369,7 +301,6 @@
         <div class="cta-row">
           <a href="https://github.com/Shambhavi-coder11" class="btn-primary" target="_blank" rel="noopener">GitHub Profile</a>
           <a href="../resume/output/cv_template.pdf" class="btn-outline" target="_blank" rel="noopener">Download 1-Page CV</a>
-          <a href="../ai/phishguard/frontend/index.html" class="btn-outline phishguard-launch" data-page="index.html">Open PhishGuard</a>
         </div>
       </div>
     </section>
