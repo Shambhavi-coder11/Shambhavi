@@ -96,32 +96,54 @@ h1 span { color: var(--accent); }
 .stat-pill strong { color: var(--accent); font-size: 1.08rem; font-variant-numeric: tabular-nums; }
 .stat-pill span { color: var(--muted); font-size: 0.85rem; }
 
-/* Portrait Frame */
+/* Circular Portrait */
 .hero-portrait-wrap { display: flex; justify-content: center; }
-.portrait-frame {
-  position: relative;
-  width: 100%;
-  max-width: 360px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: radial-gradient(circle at 50% 25%, var(--accent-soft), var(--surface) 72%);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+.portrait-card-clean {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
 }
-.portrait-frame img {
+.portrait-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--accent);
+  background: radial-gradient(circle at 50% 30%, var(--accent-soft), var(--surface) 75%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+}
+.portrait-circle img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 14%;
 }
-.portrait-caption {
-  display: flex; align-items: center; gap: 8px;
-  padding: 12px 16px;
+.portrait-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.portrait-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.portrait-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
   background: var(--surface);
-  border-top: 1px solid var(--border);
-  font-size: 0.84rem;
-  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
 }
 .status-dot {
   width: 8px; height: 8px; border-radius: 50%;
@@ -294,7 +316,7 @@ h1 span { color: var(--accent); }
 @media (max-width: 860px) {
   .hero-grid, .spotlight-grid { grid-template-columns: 1fr; }
   .hero-portrait-wrap { order: -1; }
-  .portrait-frame { max-width: 280px; }
+  .portrait-circle { width: 230px; height: 230px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
