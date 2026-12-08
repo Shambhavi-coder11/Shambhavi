@@ -1,0 +1,148 @@
+% !TEX program = pdflatex
+% 1-Page Modern Photo Resume (Shambhavi)
+% Compile via: powershell -ExecutionPolicy Bypass -File resume/build.ps1 -TexFile resume/templates/Shambhavi_Resume.tex
+\documentclass[9.8pt,a4paper]{article}
+
+\usepackage[top=0.38in, bottom=0.36in, left=0.45in, right=0.45in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[none]{hyphenat}
+
+% Palette: Deep Navy + Teal Cyan Accent + Slate Text
+\definecolor{primary}{HTML}{0F2942}
+\definecolor{accent}{HTML}{1E6B99}
+\definecolor{textdark}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{rulecol}{HTML}{CBD5E1}
+\definecolor{softbg}{HTML}{F1F5F9}
+
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{textdark}
+
+% Section heading format
+\titleformat{\section}
+  {\color{primary}\bfseries\fontsize{10}{11.5}\selectfont}
+  {}{0em}{\MakeUppercase}[\vspace{1pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{7.5pt}{4.5pt}
+
+% Compact bullet lists
+\setlist[itemize]{leftmargin=1.15em, itemsep=1.8pt, parsep=0pt, topsep=2pt, partopsep=0pt}
+
+\newcommand{\resumeItem}[2]{
+  \vspace{1.5pt}
+  {\textbf{\color{primary}#1}} \hfill {\textit{\color{muted}\small #2}} \\
+}
+
+\begin{document}
+
+% ==================== HEADER WITH CIRCULAR PORTFOLIO PHOTO ====================
+\noindent
+\begin{minipage}[c]{0.79\textwidth}
+  \raggedright
+  {\fontsize{22}{25}\selectfont\bfseries\color{primary} SHAMBHAVI} \\[3pt]
+  {\fontsize{9.8}{11.5}\selectfont\bfseries\color{accent}
+    B.Tech Computer Science \& Engineering (3rd Year) \textbar{} Full-Stack, AI \& Cybersecurity
+  } \\[5pt]
+  {\small\color{muted}
+    \textbf{Location:} Indore, MP \;\textbar{}\;
+    \textbf{Phone:} \href{tel:+917319972327}{+91 7319972327} \;\textbar{}\;
+    \textbf{Email:} \href{mailto:shambhavi.official11@gmail.com}{shambhavi.official11@gmail.com} \\[2.5pt]
+    \textbf{Portfolio:} \href{https://shambhavi.phishinguard.in}{shambhavi.phishinguard.in} \;\textbar{}\;
+    \textbf{GitHub:} \href{https://github.com/Shambhavi-coder11}{github.com/Shambhavi-coder11} \;\textbar{}\;
+    \textbf{Project:} \href{https://phishinguard.in}{phishinguard.in}
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.19\textwidth}
+  \raggedleft
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.22cm);
+    \node at (0,-0.08cm) {\includegraphics[width=2.55cm]{portfolio/assets/shambhavi-profile.jpg}};
+    \draw[accent, line width=2.2pt] (0,0) circle (1.22cm);
+  \end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+{\color{rulecol}\hrule height 0.7pt}
+\vspace{-2pt}
+
+% ==================== PROFESSIONAL SUMMARY ====================
+\section{Professional Summary}
+\small
+Third-year B.Tech Computer Science and Engineering undergraduate at \textbf{IIST Indore} with strong programming foundations in \textbf{Python, SQL, Java, C++, C}, and full-stack web technologies (\textbf{HTML5, CSS3, JavaScript, Node.js, Express, SQLite}). Creator of \textbf{PhishGuard}, a deployed full-stack phishing URL detection and risk-analysis platform, and participant in IIST's 24-Hour Internal Hackathon-2026. Certified across \textbf{IBM SQL}, \textbf{Cisco Python \& Cybersecurity}, and \textbf{Microsoft Azure Generative AI}. Seeking Software Development, Backend, AI, or Cybersecurity internships.
+
+% ==================== EDUCATION ====================
+\section{Education}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{\color{primary}Bachelor of Technology (B.Tech) --- Computer Science \& Engineering} & \textbf{\color{primary}2024 -- 2028} \\
+  \textit{Indore Institute of Science and Technology (IIST), Indore, Madhya Pradesh} & \textbf{Current Status:} 3rd Year \\
+\end{tabularx}
+\vspace{1.5pt}
+{\small \textbf{Core Coursework:} Data Structures \& Algorithms, Object-Oriented Programming (C++/Java), Database Management Systems (SQL), Operating Systems, Computer Networks, Web Technologies, Artificial Intelligence Fundamentals.}
+
+% ==================== TECHNICAL SKILLS ====================
+\section{Technical Skills}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{\color{primary}Languages \& Databases:} & Python, SQL \& Relational Databases, Java, C++, C \\
+  \textbf{\color{primary}Web \& Backend:} & HTML5, CSS3, JavaScript (ES6+), Node.js, Express.js, SQLite (\texttt{node:sqlite}), REST APIs \\
+  \textbf{\color{primary}AI, Data \& Security:} & Modern AI, Prompt Engineering, Azure AI Agents, Data Science Basics, Cybersecurity, Heuristic URL Analysis \\
+  \textbf{\color{primary}Tools \& Deployment:} & Git, GitHub, GitHub CLI (\texttt{gh}), Cloudflare Workers/DNS (\texttt{cf}), Vercel, Vite, VS Code, LaTeX \\
+  \textbf{\color{primary}Core Strengths:} & Technical Presentation, Clear Communication, Problem-Solving, Independent Execution, Adaptability \\
+\end{tabularx}
+
+% ==================== PROJECTS ====================
+\section{Technical Projects}
+\resumeItem{PhishGuard --- Phishing URL Detection \& Risk Analysis Platform \textbar{} \href{https://phishinguard.in}{\normalfont\color{accent}phishinguard.in}}{Node.js, Express, SQLite, JS}
+\begin{itemize}
+  \item Built a full-stack cybersecurity web application to inspect suspicious URLs, maintain per-user scan history, collect community phishing reports, and educate users on online threats.
+  \item Engineered a deterministic rule-based heuristic scoring engine (0--100 risk scale across lexical, host, shortener, and keyword signals) with clean modular separation for future ML integration.
+  \item Hardened the Express API with Helmet security headers, rate limiting, parameterized SQLite queries, and \textbf{13 automated unit \& API tests} (\texttt{node -{}-test}, all passing).
+  \item Configured production deployment with Cloudflare Free DNS/SSL and a Cloudflare Workers + D1 edge target.
+\end{itemize}
+
+\vspace{2.5pt}
+\resumeItem{Personal Developer Portfolio \& Career Harness OS \textbar{} \href{https://shambhavi.phishinguard.in}{\normalfont\color{accent}shambhavi.phishinguard.in}}{Cloudflare Workers, Vite, LaTeX, Git}
+\begin{itemize}
+  \item Designed and deployed a responsive portfolio site (\texttt{shambhavi.phishinguard.in}) on Cloudflare Workers using Vite, showcasing verified credentials, interactive filters, and direct live project access.
+  \item Built a structured Git-backed syllabus tracker (JSON/YAML/CSV), LLM Wiki knowledge base, automated verification scripts (\texttt{PowerShell}), and a separated LaTeX CV build pipeline.
+\end{itemize}
+
+% ==================== HACKATHON & CERTIFICATIONS ====================
+\section{Hackathon \& Verified Certifications}
+\small
+\begin{itemize}
+  \item \textbf{24hr Internal HACKATHON-2026 --- Certificate of Participation:} Department of CSE, IIST Indore (17--18 July 2026).
+  \item \textbf{IBM Skills Network (Cognitive Class):} \textit{SQL and Relational Databases 101} (DB0101EN, Nov 2026) --- \href{https://courses.cognitiveclass.ai/certificates/fcd9ad6ea23b4a468378a45652b77363}{\color{accent}Verify Credential}.
+  \item \textbf{Cisco Networking Academy \& Python Institute:} \textit{Python Essentials 1} \& \textit{Python Essentials 2} (Oct 2026).
+  \item \textbf{Cisco Networking Academy:} \textit{Introduction to Cybersecurity} (Oct 2026), \textit{Introduction to Data Science} (Oct 2026), and \textit{Introduction to Modern AI} (Feb 2026).
+  \item \textbf{AI Prompts Fundamentals} (ID: \texttt{N2bBAI-prompts-g03Q1x}, Dec 2026) \;\textbar{}\; \textbf{Microsoft:} \textit{Generative AI and Agents in Azure \& Microsoft Copilot}.
+\end{itemize}
+
+% ==================== AVAILABILITY & TARGET ROLES ====================
+\section{Internship Availability \& Focus}
+\begin{multicols}{2}
+\raggedright
+\small
+\begin{itemize}
+  \item \textbf{Availability:} Immediate / Summer Internship (Indore or Remote)
+  \item \textbf{Target Roles:} Software, Backend, AI \& Cybersecurity Intern
+  \item \textbf{Working Style:} Fast learner, consistent daily delivery, team-ready
+  \item \textbf{Languages:} Hindi (Native), English (Working Proficiency)
+\end{itemize}
+\end{multicols}
+
+\end{document}
